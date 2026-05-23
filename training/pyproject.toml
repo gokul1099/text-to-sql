@@ -1,0 +1,17 @@
+[project]
+name = "training"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "comet-ml>=3.57.4",
+    "datasets>=4.8.5",
+    "fire>=0.7.1",
+    "gdown>=6.0.0",
+    "huggingface>=0.0.1",
+    "peft>=0.19.1",
+    "transformers>=4.57.2",
+    "trl>=0.23.0",
+    "unsloth>=2025.11.1",
+]

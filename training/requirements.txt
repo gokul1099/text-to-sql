@@ -1,0 +1,10 @@
+unsloth
+transformers
+peft
+trl
+datasets
+pandas
+torch
+accelerate
+huggingface-hub
+comet_ml
