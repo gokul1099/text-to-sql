@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import httpx
-from models import Text2SqlRequest
+from backend.models.schemas import Text2SqlRequest
 from utils.db_registry import REGISTERD_DBS
 from utils.generate_prompt import build_prompt
 from config import settings
@@ -16,12 +16,10 @@ app.add_middleware(
     allow_headers=['*']
 )
 
-
 @app.get("/database")
 def list_databases():
     """returns list of predefined dbs"""
     print(REGISTERD_DBS,"reee")
-    # return [{"id": db.id, "display_name": db.display_name} for db in REGISTERD_DBS]
     return REGISTERD_DBS
 
 @app.post("/generate")
@@ -35,9 +33,9 @@ async def generate_text(request: Text2SqlRequest):
     print(prompt,"prompt")
     async with httpx.AsyncClient(timeout=120) as client:
         response = await client.post(
-            f"{OLLAMA_URL}/api/generate",
+            f"{settings.OLLAMA_URL}/api/generate",
             json={
-                "model": MODEL_NAME,
+                "model": settings.MODEL_NAME,
                 "prompt": prompt,
                 "stream": False
             },
